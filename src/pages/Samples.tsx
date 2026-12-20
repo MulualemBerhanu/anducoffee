@@ -84,7 +84,7 @@ export default function Samples() {
           <article className="ticket">
             <figure className="ticket-still">
               <img src="/images/leaf-and-green.jpg" alt="" />
-              <figcaption>Green, before the roast · generated for Andu</figcaption>
+              <figcaption>Green coffee · generated for Andu</figcaption>
             </figure>
             <div className="ticket-perf" aria-hidden="true" />
             <div className="ticket-body">

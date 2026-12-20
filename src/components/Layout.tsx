@@ -10,6 +10,7 @@ const links = [
   { to: "/lots", label: "Lots" },
   { to: "/samples", label: "Request a sample" },
 ];
+const pageLinks = links.filter((link) => link.to !== "/samples");
 
 function validEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -18,8 +19,6 @@ function validEmail(value: string) {
 export default function Layout() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [navIn, setNavIn] = useState(pathname !== "/");
-  const [navDone, setNavDone] = useState(pathname !== "/");
   const [joined, setJoined] = useState(false);
   const [sheetEmail, setSheetEmail] = useState("");
   const [sheetError, setSheetError] = useState("");
@@ -29,41 +28,6 @@ export default function Layout() {
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (pathname !== "/") {
-      setNavIn(true);
-      setNavDone(true);
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setNavIn(true);
-      setNavDone(true);
-      return;
-    }
-    const video = document.querySelector<HTMLVideoElement>(".hero-video");
-    if (!video) {
-      setNavIn(true);
-      setNavDone(true);
-      return;
-    }
-    const sync = () => {
-      const time = video.currentTime;
-      if (time < 0.2) {
-        setNavIn(false);
-        setNavDone(false);
-      } else if (time >= 5.15) {
-        setNavIn(true);
-        setNavDone(true);
-      } else if (time >= 0.35) {
-        setNavIn(true);
-        setNavDone(false);
-      }
-    };
-    sync();
-    video.addEventListener("timeupdate", sync);
-    return () => video.removeEventListener("timeupdate", sync);
   }, [pathname]);
 
   useEffect(() => {
@@ -91,10 +55,25 @@ export default function Layout() {
     const focusables = root ? Array.from(root.querySelectorAll<HTMLElement>("a, button")) : [];
     focusables[0]?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-      if (event.key !== "Tab" || focusables.length === 0) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
+      const index = focusables.indexOf(document.activeElement as HTMLElement);
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (index < 0) {
+          (event.key === "ArrowDown" ? first : last).focus();
+          return;
+        }
+        const next = event.key === "ArrowDown" ? index + 1 : index - 1;
+        focusables[(next + focusables.length) % focusables.length]?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -144,30 +123,27 @@ export default function Layout() {
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <header className={`nav${pathname === "/" ? (navDone ? " is-landed" : navIn ? " is-flight" : " is-wait") : " is-ready"}`}>
+      <header className="nav is-ready">
         <NavLink to="/" end className="logo-link" aria-label="Andu Coffee, home">
           <Logo />
         </NavLink>
         <nav className="nav-links" aria-label="Primary">
-          {links.map((link, index) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === "/"}
-              style={{ ["--i" as string]: index }}
-              className={link.to === "/samples" ? "nav-sample" : undefined}
-            >
-              {link.to === "/samples" ? "Sample" : link.label}
+          {pageLinks.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.to === "/"}>
+              {link.label}
             </NavLink>
           ))}
         </nav>
+        <NavLink to="/samples" className="nav-sample">
+          Request a sample
+        </NavLink>
         <button
           ref={toggleRef}
           className="nav-toggle"
           type="button"
           aria-expanded={open}
           aria-controls="site-menu"
-          aria-label={open ? "Close" : "Index"}
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
         >
           <span className="nav-bars" aria-hidden="true">
@@ -177,26 +153,28 @@ export default function Layout() {
         </button>
       </header>
       {open ? (
-        <div ref={menuRef} id="site-menu" className="menu" role="dialog" aria-modal="true" aria-label="Index">
+        <div ref={menuRef} id="site-menu" className="menu" role="dialog" aria-modal="true" aria-label="Menu">
           <img className="menu-still" src="/video/poster.jpg" alt="" />
-          <nav>
-            {links.map((link, index) => (
-              <NavLink key={link.to} to={link.to} end={link.to === "/"} style={{ ["--i" as string]: index }}>
-                <span>0{index + 1}</span>
+          <nav aria-label="Mobile">
+            {pageLinks.map((link) => (
+              <NavLink key={link.to} to={link.to} end={link.to === "/"}>
                 {link.label}
               </NavLink>
             ))}
           </nav>
+          <NavLink to="/samples" className="nav-sample menu-sample">
+            Request a sample
+          </NavLink>
           <p className="menu-foot">
             Addis Ababa
             <a href="mailto:hello@anducoffee.com">hello@anducoffee.com</a>
           </p>
         </div>
       ) : null}
-      <main id="content">
+      <main id="content" {...(open ? { inert: true } : {})}>
         <Outlet />
       </main>
-      <footer className="footer" data-motion="drift">
+      <footer className="footer" data-motion="drift" {...(open ? { inert: true } : {})}>
         <div className="footer-lead">
           <Logo />
           <p>Producer and exporter. The lab is in Addis Ababa. The gardens are east of the Rift.</p>

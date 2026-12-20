@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { lots, paths, stations, steps } from "../data/content";
+import { lots, paths } from "../data/content";
+import Journey from "../components/Journey";
 import LotLedger from "../components/LotLedger";
+import OriginMap from "../components/OriginMap";
 
 const featuredIds = ["buleye-019", "cheri-011", "halo-021"];
 const quoteWords = ["A", "cherry", "should", "arrive", "with", "its", "name", "intact"];
@@ -19,81 +21,23 @@ const passingCherries = [
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const reelRef = useRef<HTMLElement>(null);
   const roastRef = useRef<HTMLDivElement>(null);
   const seamRef = useRef(50);
   const quoteRef = useRef<HTMLElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
   const waysRef = useRef<HTMLElement>(null);
-  const spineRef = useRef<HTMLElement>(null);
-  const [landed, setLanded] = useState(false);
-  const [showCopy, setShowCopy] = useState(false);
-  const [copyDone, setCopyDone] = useState(false);
-  const [needsPlay, setNeedsPlay] = useState(false);
   const [quoteIn, setQuoteIn] = useState(false);
   const [way, setWay] = useState(0);
-  const [station, setStation] = useState(0);
-  const [move, setMove] = useState(0);
 
   useEffect(() => {
-    document.title = "Andu Coffee — From the garden to the roaster";
+    document.title = "Andu Coffee — Green from the garden";
     const video = videoRef.current;
     if (!video) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.pause();
-      setShowCopy(true);
-      setCopyDone(true);
-      setLanded(true);
       return;
     }
-    const onTime = () => {
-      if (video.currentTime >= 0.35) setShowCopy(true);
-      if (video.currentTime >= 5.15) setLanded(true);
-    };
-    video.addEventListener("timeupdate", onTime);
-    video.play().catch(() => setNeedsPlay(true));
-    return () => video.removeEventListener("timeupdate", onTime);
-  }, []);
-
-  useEffect(() => {
-    const root = reelRef.current;
-    if (!root) return;
-    let frame = 0;
-    let current = 0;
-    const update = () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const scrollable = root.offsetHeight - window.innerHeight;
-      const progress = scrollable > 0 ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / scrollable)) : 0;
-      root.style.setProperty("--turn", `${(-progress * 270).toFixed(2)}deg`);
-      let best = 0;
-      let bestDelta = 360;
-      stations.forEach((_, index) => {
-        let angle = index * 90 - progress * 270;
-        angle = ((angle % 360) + 360) % 360;
-        if (angle > 180) angle -= 360;
-        const delta = Math.abs(angle);
-        if (delta < bestDelta) {
-          bestDelta = delta;
-          best = index;
-        }
-      });
-      if (best !== current) {
-        current = best;
-        setStation(best);
-      }
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    video.play().catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -226,51 +170,6 @@ export default function Home() {
     };
   }, []);
 
-  useEffect(() => {
-    const root = spineRef.current;
-    if (!root) return;
-    let frame = 0;
-    let current = 0;
-    const place = () => {
-      const items = Array.from(root.querySelectorAll("li"));
-      if (items.length === 0) return;
-      const mid = window.innerHeight * 0.46;
-      let best = 0;
-      let bestDist = Number.POSITIVE_INFINITY;
-      items.forEach((item, index) => {
-        const box = item.getBoundingClientRect();
-        const dist = Math.abs(box.top + box.height / 2 - mid);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = index;
-        }
-      });
-      if (best !== current) {
-        current = best;
-        setMove(best);
-      }
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(place);
-    };
-    place();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  function openMove(index: number) {
-    const item = spineRef.current?.querySelectorAll("li")[index];
-    if (!item) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    item.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  }
-
   function setSeam(next: number) {
     const stage = roastRef.current;
     if (!stage) return;
@@ -286,20 +185,6 @@ export default function Home() {
     const box = stage.getBoundingClientRect();
     if (box.width <= 0) return;
     setSeam(((clientX - box.left) / box.width) * 100);
-  }
-
-  function openStation(index: number) {
-    const root = reelRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.style.setProperty("--turn", `${-index * 90}deg`);
-      setStation(index);
-      return;
-    }
-    const scrollable = root.offsetHeight - window.innerHeight;
-    const top = window.scrollY + root.getBoundingClientRect().top;
-    const last = Math.max(1, stations.length - 1);
-    window.scrollTo({ top: top + scrollable * (index / last), behavior: "smooth" });
   }
 
   function openWay(index: number) {
@@ -323,27 +208,6 @@ export default function Home() {
     window.scrollTo({ top: top + scrollable * ((index + 0.5) / paths.length), behavior: "smooth" });
   }
 
-  function replay() {
-    const video = videoRef.current;
-    if (!video) return;
-    setLanded(false);
-    setShowCopy(false);
-    setCopyDone(false);
-    setNeedsPlay(false);
-    video.currentTime = 0;
-    video.play().catch(() => setNeedsPlay(true));
-  }
-
-  function finish() {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-    if (Number.isFinite(video.duration)) video.currentTime = Math.max(0, video.duration - 0.05);
-    setShowCopy(true);
-    setCopyDone(true);
-    setLanded(true);
-  }
-
   const featured = featuredIds
     .map((id) => lots.find((lot) => lot.id === id))
     .filter((lot): lot is (typeof lots)[number] => Boolean(lot));
@@ -360,27 +224,24 @@ export default function Home() {
           playsInline
           preload="auto"
           aria-label="A sunbird flies in and lands on a coffee branch among ripe red cherries."
-          onEnded={() => setLanded(true)}
         />
         <div className="hero-shade" />
-        <div className={`hero-copy${showCopy ? " is-in" : ""}${copyDone ? " is-done" : ""}`}>
-          <p className="kicker">The landing · Ethiopia</p>
+        <div className="hero-copy is-done">
+          <p className="kicker">Producer and exporter · Ethiopia</p>
           <h1>Andu</h1>
-          <p className="deck">The bird settles. The cherry stays named. From this branch to the roaster.</p>
+          <p className="deck">
+            Andu is a producer and exporter of Ethiopian green coffee. Garden lots from Yirgacheffe,
+            Sidama, Guji, and West Arsi, cupped in Addis Ababa and shipped as green coffee.
+          </p>
           <div className="hero-actions">
             <Link className="btn" to="/lots">
               Open the offer sheet
             </Link>
-            <button className="text-btn" type="button" onClick={replay}>
-              Play the flight again
-            </button>
+            <Link className="btn btn-fill" to="/samples">
+              Request a sample
+            </Link>
           </div>
         </div>
-        {!landed ? (
-          <button className="skip-flight" type="button" onClick={needsPlay ? replay : finish}>
-            {needsPlay ? "Play the flight" : "Skip to the landing"}
-          </button>
-        ) : null}
       </section>
 
       <div ref={dropRef} className="hero-drop" aria-hidden="true">
@@ -461,47 +322,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="reel-pin" ref={reelRef} aria-labelledby="reel-title">
-        <div className="reel-sticky">
-          <p className="reel-label" id="reel-title">
-            Four stations, east of the Rift
-          </p>
-          <div className="reel-stage">
-            <div className="reel-world">
-              <div className="reel-orbit" aria-hidden="true" />
-              {stations.map((place, index) => (
-                <button
-                  key={place.id}
-                  type="button"
-                  className={station === index ? "reel-seat is-front" : "reel-seat"}
-                  style={{ ["--i" as string]: index }}
-                  aria-pressed={station === index}
-                  onClick={() => openStation(index)}
-                >
-                  <span className="reel-face">
-                    <span>{place.num}</span>
-                    <span className="reel-name">{place.name}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="reel-hub">
-            <p className="kicker">
-              {stations[station].zone === stations[station].region
-                ? stations[station].region
-                : `${stations[station].region} · ${stations[station].zone}`}
-            </p>
-            <p className="reel-sensory">{stations[station].sensory}</p>
-            <p className="reel-process">
-              {stations[station].process} · {stations[station].altitude}
-            </p>
-            <Link className="text-btn" to={`/origins#${stations[station].id}`}>
-              Enter {stations[station].name}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <OriginMap />
 
       <section className="roast-scene" aria-labelledby="roast-title">
         <div
@@ -522,11 +343,11 @@ export default function Home() {
             </figcaption>
           </figure>
           <figure className="roast-skin is-fire">
-            <img src="/motion/roast-field.jpg" alt="A pile of dark roasted coffee beans" />
+            <img src="/images/green.jpg" alt="A pile of unroasted green coffee" />
             <figcaption>
               <span>02</span>
-              Roasted
-              <span className="roast-where"> · after the fire</span>
+              Green
+              <span className="roast-where"> · in the sack</span>
             </figcaption>
           </figure>
           <div className="roast-scrim" aria-hidden="true" />
@@ -535,18 +356,18 @@ export default function Home() {
             <p className="kicker">Two skins</p>
             <h2 id="roast-title">
               Red on the tree.
-              <span> Dark after the fire.</span>
+              <span> Green in the sack.</span>
             </h2>
             <p className="deck">
-              The unpeeled cherry is the harvest. The roasted bean is what the roaster will chase. Andu
-              lives between them — drying, milling, cupping — and ships the green that connects the two.
+              The cherry is the harvest. Andu dries, mills, and cups, then ships the green. The sack
+              leaves as green coffee.
             </p>
           </div>
           <button
             type="button"
             className="roast-handle"
             role="slider"
-            aria-label="Pull the line between the cherry and the roast"
+            aria-label="Pull the line between the cherry and the green"
             aria-orientation="horizontal"
             aria-valuemin={18}
             aria-valuemax={82}
@@ -582,9 +403,18 @@ export default function Home() {
             <div className="share-copy">
               <p className="kicker">The Garden Return</p>
               <h2 id="share-title">As much as 88% returns to the garden.</h2>
-              <div className="share-meter" aria-hidden="true">
-                <i />
+              <div
+                className="share-meter"
+                role="img"
+                aria-label="As much as 88 percent of the export price can return to the garden. Andu's share covers the sample, the grade, and the export. The price is agreed with the grower. It is not a guaranteed rate."
+              >
+                <span className="share-fill" />
+                <span className="share-rest" />
               </div>
+              <p className="share-legend">
+                <span>Garden, as much as 88%</span>
+                <span>Andu's share</span>
+              </p>
               <p className="deck">
                 Andu keeps a transparent share for the sample, the grade, and the export. Nothing is final
                 until the grower agrees the price.
@@ -605,39 +435,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="spine" ref={spineRef} aria-labelledby="spine-title">
-        <div className="spine-head">
-          <p className="kicker">Cherry to sack</p>
-          <h2 id="spine-title">Eight moves. One line.</h2>
-        </div>
-        <ol>
-          {steps.map((step, index) => (
-            <li key={step.id} className={move === index ? "is-here" : undefined}>
-              <button
-                type="button"
-                onClick={() => openMove(index)}
-                aria-current={move === index ? "step" : undefined}
-              >
-                <span className="move-num">0{index + 1}</span>
-                <span className="move-copy">
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Journey />
 
       <section className="scene offer-scene" aria-labelledby="offer-title">
         <div className="scene-head">
           <div>
-            <p className="kicker">Offer sheet · 2026/27</p>
-            <h2 id="offer-title">Ready to cup.</h2>
+            <p className="kicker">Offer sheet · harvest 2026/27</p>
+            <h2 id="offer-title">Three lots, ready to cup.</h2>
+            <p className="deck">
+              Buleye, Cheri, and Halo. Scores are from the Addis lab. Open a row for the cup, then request
+              that lot.
+            </p>
           </div>
-          <Link className="text-btn" to="/lots">
-            All lots
-          </Link>
+          <div className="offer-actions">
+            <Link className="btn btn-fill" to="/samples">
+              Request a sample
+            </Link>
+            <Link className="text-btn" to="/lots">
+              All lots
+            </Link>
+          </div>
         </div>
         <LotLedger lots={featured} layout="sheet" />
       </section>
@@ -645,11 +462,18 @@ export default function Home() {
       <section className="invite" aria-labelledby="invite-title">
         <div className="invite-copy">
           <p className="kicker">For roasters</p>
-          <h2 id="invite-title">Tell us the lot.</h2>
-          <p className="deck">Samples leave from the lab in Addis Ababa. New crop is on the beds.</p>
-          <Link className="btn" to="/samples">
-            Request a sample
-          </Link>
+          <h2 id="invite-title">Request a sample.</h2>
+          <p className="deck">
+            Samples leave from the lab in Addis Ababa. Name Buleye, Cheri, Halo, or any lot on the sheet.
+          </p>
+          <div className="invite-actions">
+            <Link className="btn btn-fill" to="/samples">
+              Request a sample
+            </Link>
+            <Link className="text-btn" to="/lots">
+              Open the offer sheet
+            </Link>
+          </div>
         </div>
         <figure className="invite-plate">
           <img src="/motion/cherry-field.jpg" alt="" />

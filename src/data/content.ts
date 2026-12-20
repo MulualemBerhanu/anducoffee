@@ -252,44 +252,59 @@ export const stations = [
 
 export const steps = [
   {
-    id: "pick",
-    title: "Pick",
-    text: "Only fruit at full color. In the garden, that ripe cherry is the whole point of the day’s work.",
+    id: "plant",
+    title: "Planting",
+    text: "Select quality coffee seeds, raise the seedlings in a nursery, and transplant them into prepared soil.",
   },
   {
-    id: "deliver",
-    title: "Deliver",
-    text: "Cherries reach the station the same day, still cool, still sweet, still named to a place.",
+    id: "harvest",
+    title: "Harvesting",
+    text: "Carefully handpick fully ripe coffee cherries.",
+  },
+  {
+    id: "collect",
+    title: "Collection",
+    text: "Collect the freshly harvested cherries and carry them to the processing station.",
   },
   {
     id: "sort",
-    title: "Sort",
-    text: "A float, then hands. Underripe and damaged fruit never enters the lot that will carry a name.",
+    title: "Sorting",
+    text: "Separate ripe, high-quality cherries from unripe, damaged, and defective fruit.",
   },
   {
-    id: "process",
-    title: "Process",
-    text: "Washed for clarity, honey for syrup, natural for fruit. A few beds are kept for quiet experiments.",
+    id: "pulp",
+    title: "Pulping",
+    text: "Remove the outer skin and fruit from the cherry, according to the processing method.",
+  },
+  {
+    id: "wash",
+    title: "Washing",
+    text: "Wash away the remaining mucilage.",
   },
   {
     id: "dry",
-    title: "Dry",
-    text: "Raised beds, turned through the day, covered when highland weather changes its mind.",
+    title: "Drying",
+    text: "Dry the coffee on raised beds, or another suitable surface, until it reaches the right moisture.",
   },
   {
-    id: "mill",
-    title: "Mill",
-    text: "The parchment rests, then it is hulled. Density and screen separate the lot before it is offered.",
+    id: "rest",
+    title: "Resting & storage",
+    text: "Store the dried coffee under controlled conditions so the quality can settle before milling.",
   },
   {
     id: "cup",
-    title: "Cup",
-    text: "The Addis lab tastes every lot on the SCA protocol. Only specialty cups are named on the sheet.",
+    title: "Quality control & cupping",
+    text: "Cup representative samples for aroma, flavor, acidity, body, and overall quality. A sample roast is for testing only.",
   },
   {
-    id: "ship",
-    title: "Ship",
-    text: "A contract is sealed when the roaster and the garden agree the price. Then the sack moves.",
+    id: "pack",
+    title: "Packaging",
+    text: "Pack the approved green coffee in export bags.",
+  },
+  {
+    id: "sell",
+    title: "Sales & contracting",
+    text: "Meet the roaster, send the sample, agree the price, and close the sale.",
   },
 ] as const;
 
@@ -326,9 +341,9 @@ export const standards = [
 export const storySections = [
   {
     id: "line",
-    heading: "One line, from tree to roaster",
+    heading: "One line, from tree to sack",
     paragraphs: [
-      "Andu exists to shorten the distance between a garden and a roasting drum. Too many coffees change hands until the only name left is a region. We keep the other names: the zone, the woreda, the kebele, the garden, the day the cherry came in.",
+      "Andu exists to carry a garden's green coffee out with its name intact. Too many coffees change hands until the only name left is a region. We keep the other names: the zone, the woreda, the kebele, the garden, the day the cherry came in.",
       "The export office and the cupping lab are in Addis Ababa. The work of the harvest is east of the Rift, on volcanic soils that have long given Ethiopia its most celebrated cups. We cannot swear the ash is the reason. We can taste the result.",
     ],
   },
