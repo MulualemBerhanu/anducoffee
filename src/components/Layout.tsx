@@ -1,6 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { credits } from "../data/content";
 import { Logo } from "./Marks";
 
 const links = [
@@ -258,15 +257,6 @@ export default function Layout() {
         </div>
         <div className="footer-base">
           <p>© {new Date().getFullYear()} Andu Coffee</p>
-          <p className="credits">
-            Shade garden, drying beds, cupping table, and the green still life were generated for Andu. Still photographs via Wikimedia Commons:{" "}
-            {credits.map((credit, index) => (
-              <span key={credit.name}>
-                {credit.name} — {credit.author} ({credit.license})
-                {index < credits.length - 1 ? "; " : "."}
-              </span>
-            ))}
-          </p>
         </div>
       </footer>
     </div>

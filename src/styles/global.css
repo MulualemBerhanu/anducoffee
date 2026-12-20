@@ -829,7 +829,6 @@ main, .footer { position: relative; z-index: 2; }
 .footer nav a:hover { color: var(--cherry); }
 .footer form { display: grid; gap: 10px; justify-items: start; }
 .footer-base { display: grid; gap: 8px; margin-top: 36px; font-size: 0.85rem; }
-.credits { max-width: 76ch; }
 
 @keyframes nav-rule { to { transform: scaleX(1); } }
 @keyframes glass-in { to { opacity: 1; } }
