@@ -10,6 +10,8 @@ const stills = {
   wash: { src: "/images/journey/washing.jpg", alt: "Parchment coffee rinsing in a washing channel" },
   dry: { src: "/images/drying-beds.jpg", alt: "Raised beds of drying coffee" },
   rest: { src: "/images/journey/resting.jpg", alt: "Dried parchment coffee resting in a store" },
+  hull: { src: "/images/journey/mill.jpg", alt: "Dried coffee ready for hulling" },
+  mill: { src: "/images/journey/process.jpg", alt: "Green coffee at the mill" },
   cup: { src: "/images/cupping-lab.jpg", alt: "Green coffee set out for a quality check" },
   pack: { src: "/images/journey/ship.jpg", alt: "Green coffee packed in jute sacks" },
   sell: { src: "/images/journey/sales.jpg", alt: "Sample bags of green coffee prepared for a buyer" },
@@ -64,6 +66,18 @@ function Icon({ id }: { id: (typeof steps)[number]["id"] }) {
       <svg {...common}>
         <path d="M16 40h32V22H16z" />
         <path className="icon-steam" d="M26 16c2 3-2 4 0 6M36 14c2 3-2 4 0 6" />
+      </svg>
+    ),
+    hull: (
+      <svg {...common}>
+        <path d="M18 40c6-16 22-16 28 0" />
+        <path className="icon-turn" d="M24 34h16" />
+      </svg>
+    ),
+    mill: (
+      <svg {...common}>
+        <circle cx="26" cy="32" r="8" />
+        <circle className="icon-roll" cx="40" cy="32" r="8" />
       </svg>
     ),
     cup: (
@@ -203,10 +217,10 @@ export default function Journey() {
   const cy = wide ? box.h * 0.5 : box.h * 0.38;
 
   return (
-    <section className="journey" aria-labelledby="spine-title" ref={sectionRef}>
+    <section className="journey tone-coffee seam-ivory" aria-labelledby="spine-title" ref={sectionRef}>
       <div className="journey-head">
         <p className="kicker">Seed to contract</p>
-        <h2 id="spine-title">Eleven stages. One line.</h2>
+        <h2 id="spine-title">One line, from the seed to the sale.</h2>
       </div>
       <div
         className={dragging ? "journey-body is-drag" : "journey-body"}

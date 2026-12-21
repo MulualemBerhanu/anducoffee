@@ -77,7 +77,7 @@ export default function Origins() {
   }
 
   return (
-    <div className="page">
+    <div className="page tone-forest">
       <section className="stage" aria-labelledby="origins-title">
         <div className="stage-copy">
           <p className="kicker">Farms and stations</p>

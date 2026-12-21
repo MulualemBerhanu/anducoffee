@@ -274,12 +274,12 @@ export const steps = [
   {
     id: "pulp",
     title: "Pulping",
-    text: "Remove the outer skin and fruit from the cherry, according to the processing method.",
+    text: "Washed and honey lots only. The skin comes off the cherry. A natural keeps the fruit and skips this step.",
   },
   {
     id: "wash",
     title: "Washing",
-    text: "Wash away the remaining mucilage.",
+    text: "Washed lots only. The mucilage is rinsed away. Honey lots keep some of it. Natural lots are not washed.",
   },
   {
     id: "dry",
@@ -289,7 +289,17 @@ export const steps = [
   {
     id: "rest",
     title: "Resting & storage",
-    text: "Store the dried coffee under controlled conditions so the quality can settle before milling.",
+    text: "Store the dried coffee under controlled conditions so the quality can settle before hulling.",
+  },
+  {
+    id: "hull",
+    title: "Hulling",
+    text: "Hull the dried parchment, or the dried cherry, so the dry skin comes away from the bean.",
+  },
+  {
+    id: "mill",
+    title: "Milling",
+    text: "Mill and grade the green coffee. This is the step that turns a dried lot into coffee ready to cup and pack.",
   },
   {
     id: "cup",

@@ -33,7 +33,7 @@ export default function Partners() {
   }
 
   return (
-    <div className="page">
+    <div className="page tone-coffee">
       <section className="stage stage-plain" aria-labelledby="partners-title">
         <div className="stage-copy">
           <p className="kicker">The Garden Return</p>

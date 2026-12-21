@@ -61,7 +61,7 @@ export default function Lots() {
   }
 
   return (
-    <div className="page">
+    <div className="page tone-ivory">
       <section className="stage" aria-labelledby="lots-title">
         <div className="stage-copy">
           <p className="kicker">Offer sheet · harvest 2026/27</p>

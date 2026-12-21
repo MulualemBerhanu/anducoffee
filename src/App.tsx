@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -12,11 +12,9 @@ import NotFound from "./pages/NotFound";
 const scrollPositions = new Map<string, number>();
 
 function jumpTo(top: number) {
-  const root = document.documentElement;
-  const previous = root.style.scrollBehavior;
-  root.style.scrollBehavior = "auto";
-  window.scrollTo(0, Math.max(0, top));
-  root.style.scrollBehavior = previous;
+  const next = Math.max(0, top);
+  window.scrollTo({ top: next, left: 0, behavior: "instant" });
+  document.documentElement.scrollTop = next;
 }
 
 function jumpToId(id: string) {
@@ -30,6 +28,7 @@ function jumpToId(id: string) {
 function ScrollManager() {
   const { pathname, hash, key } = useLocation();
   const navigationType = useNavigationType();
+  const pathRef = useRef("");
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -43,14 +42,16 @@ function ScrollManager() {
 
   useEffect(() => {
     let frame = 0;
+    const pathChanged = pathRef.current !== pathname;
+    pathRef.current = pathname;
     const alignHash = () => jumpToId(decodeURIComponent(hash.slice(1)));
-
-    if (navigationType === "REPLACE") return;
 
     if (navigationType === "POP" && scrollPositions.has(key)) {
       jumpTo(scrollPositions.get(key) ?? 0);
       return;
     }
+
+    if (!pathChanged) return;
 
     if (hash) {
       if (!alignHash()) frame = requestAnimationFrame(() => alignHash());
@@ -58,6 +59,7 @@ function ScrollManager() {
     }
 
     jumpTo(0);
+    frame = requestAnimationFrame(() => jumpTo(0));
     return () => cancelAnimationFrame(frame);
   }, [pathname, hash, key, navigationType]);
 

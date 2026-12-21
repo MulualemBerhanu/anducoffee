@@ -70,7 +70,7 @@ export default function Samples() {
   const chosen = lots.filter((lot) => selected.includes(lot.id));
 
   return (
-    <div className="page">
+    <div className="page tone-ivory">
       <div className="sample-layout">
         <div className="sample-side">
           <header className="sample-intro">

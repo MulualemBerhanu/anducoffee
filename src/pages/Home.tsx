@@ -28,6 +28,7 @@ export default function Home() {
   const waysRef = useRef<HTMLElement>(null);
   const [quoteIn, setQuoteIn] = useState(false);
   const [way, setWay] = useState(0);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
     document.title = "Teke Coffee — Green from the garden";
@@ -35,9 +36,10 @@ export default function Home() {
     if (!video) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.pause();
+      setStill(true);
       return;
     }
-    video.play().catch(() => undefined);
+    video.play().catch(() => setStill(true));
   }, []);
 
   useEffect(() => {
@@ -215,23 +217,31 @@ export default function Home() {
   return (
     <div className="page">
       <section ref={heroRef} className="hero-film" data-motion="still">
-        <video
-          ref={videoRef}
-          className="hero-video"
-          src="/video/hero.mp4"
-          poster="/video/poster.jpg"
-          muted
-          playsInline
-          preload="auto"
-          aria-label="A sunbird flies in and lands on a coffee branch among ripe red cherries."
-        />
+        {still ? (
+          <img
+            className="hero-video"
+            src="/images/hero-farm.jpg"
+            alt="The coffee farm across the highland, rows of bushes in the morning mist."
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            className="hero-video"
+            src="/video/farm.mp4?v=back2"
+            poster="/images/hero-back.jpg"
+            muted
+            playsInline
+            preload="auto"
+            aria-label="From behind a grower at the coffee trees, the view rises and opens onto the whole highland farm."
+          />
+        )}
         <div className="hero-shade" />
         <div className="hero-copy is-done">
           <p className="kicker">Producer · Ethiopia</p>
           <h1>Teke</h1>
+          <p className="hero-line">Rooted in Ethiopia. Defined by origin.</p>
           <p className="deck">
-            Teke is a producer of Ethiopian green coffee. Garden lots from Yirgacheffe, Sidama, Guji,
-            and West Arsi, cupped in Addis Ababa.
+            Specialty green coffee, cultivated with care and connected directly to its origin.
           </p>
           <div className="hero-actions">
             <Link className="btn" to="/lots">
@@ -242,6 +252,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <a className="hero-scroll" href="#named-cherry">
+          Scroll
+          <i />
+        </a>
       </section>
 
       <div ref={dropRef} className="hero-drop" aria-hidden="true">
@@ -251,7 +265,7 @@ export default function Home() {
         ))}
       </div>
 
-      <section ref={quoteRef} className={quoteIn ? "scene quote-scene is-in" : "scene quote-scene"}>
+      <section id="named-cherry" ref={quoteRef} className={quoteIn ? "scene quote-scene tone-coffee seam-midnight is-in" : "scene quote-scene tone-coffee seam-midnight"}>
         <h2>
           {quoteWords.map((word, index) => (
             <span key={word} className="quote-word" style={{ animationDelay: `${index * 0.08}s` }}>
@@ -269,7 +283,7 @@ export default function Home() {
         <p className="deck">Not as a blend of a dozen hands. Red on the branch. Named in the sack.</p>
       </section>
 
-      <section ref={waysRef} className="ways" aria-labelledby="ways-title">
+      <section ref={waysRef} className="ways tone-forest seam-coffee" aria-labelledby="ways-title">
         <div className="ways-pin">
           <header className="ways-top">
             <div>
@@ -393,7 +407,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="share-scene" aria-labelledby="share-title">
+      <section className="share-scene tone-ivory seam-midnight" aria-labelledby="share-title">
         <div className="share-split">
           <div className="share-garden">
             <p className="giant" aria-hidden="true">
@@ -435,7 +449,7 @@ export default function Home() {
 
       <Journey />
 
-      <section className="scene offer-scene" aria-labelledby="offer-title">
+      <section className="scene offer-scene tone-ivory seam-coffee" aria-labelledby="offer-title">
         <div className="scene-head">
           <div>
             <p className="kicker">Offer sheet · harvest 2026/27</p>
@@ -457,7 +471,7 @@ export default function Home() {
         <LotLedger lots={featured} layout="sheet" />
       </section>
 
-      <section className="invite" aria-labelledby="invite-title">
+      <section className="invite tone-forest seam-ivory" aria-labelledby="invite-title">
         <div className="invite-copy">
           <p className="kicker">For buyers</p>
           <h2 id="invite-title">Request a sample.</h2>

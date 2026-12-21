@@ -6,7 +6,7 @@ const station = stations.find((item) => item.id === "idido") ?? stations[0];
 
 export default function OriginMap() {
   return (
-    <section className="origin-map" aria-labelledby="map-title">
+    <section className="origin-map tone-forest" aria-labelledby="map-title">
       <div className="origin-copy">
         <p className="kicker">Ethiopia</p>
         <h2 id="map-title">Deri, Yirga Chefe.</h2>

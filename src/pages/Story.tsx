@@ -70,7 +70,7 @@ export default function Story() {
   }
 
   return (
-    <div className="page">
+    <div className="page tone-ivory">
       <section className="stage" aria-labelledby="story-title">
         <div className="stage-copy">
           <p className="kicker">The house</p>

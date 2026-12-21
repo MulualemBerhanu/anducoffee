@@ -1,10 +1,15 @@
 :root {
-  --void: #070605;
-  --paper: #f4efe6;
-  --soft: rgba(244, 239, 230, 0.68);
-  --line: rgba(244, 239, 230, 0.16);
-  --cherry: #e10600;
-  --copper: #e0b07a;
+  --midnight: #090807;
+  --forest: #10271d;
+  --gold: #c4a268;
+  --ivory: #f5f1e7;
+  --coffee: #38241c;
+  --void: var(--midnight);
+  --paper: var(--ivory);
+  --soft: rgba(245, 241, 231, 0.78);
+  --line: rgba(245, 241, 231, 0.16);
+  --cherry: #961f32;
+  --copper: var(--gold);
   --warn: #ffb4a8;
   --serif: "Fraunces Variable", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
@@ -102,8 +107,41 @@ h2 { font-size: var(--step-title); }
 .glow {
   position: fixed; z-index: 0; width: 480px; height: 480px; pointer-events: none;
   left: var(--mx, 50%); top: var(--my, 20%); transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(225, 6, 0, 0.18), transparent 68%);
+  background: radial-gradient(circle, rgba(150, 31, 50, 0.16), transparent 68%);
 }
+.tone-forest { background: var(--forest); color: var(--ivory); }
+.tone-coffee { background: var(--coffee); color: var(--ivory); }
+.tone-ivory {
+  background: var(--ivory);
+  color: var(--coffee);
+  --soft: rgba(56, 36, 28, 0.78);
+  --line: rgba(56, 36, 28, 0.14);
+  --paper: var(--coffee);
+  --void: var(--ivory);
+  color-scheme: light;
+}
+.tone-ivory .btn:hover,
+.tone-ivory .btn-fill:hover { color: var(--ivory); }
+.seam-midnight { background-image: linear-gradient(var(--midnight), transparent 160px); }
+.seam-forest { background-image: linear-gradient(var(--forest), transparent 160px); }
+.seam-coffee { background-image: linear-gradient(var(--coffee), transparent 160px); }
+.seam-ivory { background-image: linear-gradient(var(--ivory), transparent 160px); }
+.tone-forest.seam-midnight,
+.tone-coffee.seam-midnight,
+.tone-ivory.seam-midnight,
+.tone-forest.seam-coffee,
+.tone-coffee.seam-ivory,
+.tone-ivory.seam-coffee,
+.tone-forest.seam-ivory {
+  background-color: transparent;
+}
+.tone-forest.seam-midnight { background-image: linear-gradient(var(--midnight), var(--forest) 180px); }
+.tone-coffee.seam-midnight { background-image: linear-gradient(var(--midnight), var(--coffee) 180px); }
+.tone-ivory.seam-midnight { background-image: linear-gradient(var(--midnight), var(--ivory) 180px); }
+.tone-forest.seam-coffee { background-image: linear-gradient(var(--coffee), var(--forest) 180px); }
+.tone-coffee.seam-ivory { background-image: linear-gradient(var(--ivory), var(--coffee) 180px); }
+.tone-ivory.seam-coffee { background-image: linear-gradient(var(--coffee), var(--ivory) 180px); }
+.tone-forest.seam-ivory { background-image: linear-gradient(var(--ivory), var(--forest) 180px); }
 .motion-field { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 .shell { position: relative; }
 main, .footer { position: relative; z-index: 2; }
@@ -178,8 +216,9 @@ main, .footer { position: relative; z-index: 2; }
     border-radius: 50%; background: var(--cherry); transform: translateY(-1px);
   }
 }
-@media (max-width: 420px) {
-  .nav-sample { padding: 0 10px; letter-spacing: 0.08em; }
+@media (max-width: 1039px) {
+  .nav > .nav-sample { display: none; }
+  .nav-toggle { margin-left: auto; }
 }
 .menu {
   position: fixed; inset: 0; z-index: 35; background: var(--void);
@@ -213,13 +252,14 @@ main, .footer { position: relative; z-index: 2; }
 .menu-foot a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--copper); }
 
 .hero-film { position: relative; min-height: 100svh; background: #000; overflow: hidden; }
-.hero-video { width: 100%; height: 100svh; object-fit: cover; }
+.hero-video { width: 100%; height: 100svh; object-fit: cover; object-position: center 58%; }
 .hero-shade {
-  position: absolute; inset: auto 0 0 0; height: 72%;
-  background: linear-gradient(transparent, rgba(7,6,5,0.88) 42%, rgba(7,6,5,0.94)); pointer-events: none;
+  position: absolute; inset: auto 0 0 0; z-index: 2; height: 78%;
+  background: linear-gradient(transparent, rgba(9, 8, 7, 0.42) 18%, rgba(9, 8, 7, 0.9) 52%, #090807);
+  pointer-events: none;
 }
 .hero-copy {
-  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 7vh;
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 7vh; z-index: 2;
   max-width: 760px;
 }
 .hero-copy .kicker,
@@ -235,8 +275,37 @@ main, .footer { position: relative; z-index: 2; }
 .hero-copy.is-in .deck { animation: hero-line 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) 1.7s forwards; }
 .hero-copy.is-in .hero-actions .btn { animation: hero-line 0.75s cubic-bezier(0.16, 0.84, 0.32, 1) 2.7s forwards; }
 .hero-copy.is-in .hero-actions .text-btn { animation: hero-line 0.8s cubic-bezier(0.16, 0.84, 0.32, 1) 3.55s forwards; }
+.hero-line {
+  margin: 12px 0 0;
+  max-width: 16em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 460;
+  font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+  letter-spacing: -0.03em;
+  color: var(--gold);
+  text-shadow: 0 2px 18px rgba(9, 8, 7, 0.65);
+}
+.hero-copy h1,
+.hero-copy .deck { text-shadow: 0 2px 22px rgba(9, 8, 7, 0.72); }
+.hero-scroll {
+  position: absolute; right: var(--gutter); bottom: 7vh; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--gold); text-decoration: none;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.hero-scroll i {
+  width: 1px; height: 56px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: scroll-cue 1.8s ease-in-out infinite;
+}
+@keyframes scroll-cue {
+  0%, 100% { transform: scaleY(0.55); transform-origin: top; opacity: 0.45; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+}
 .hero-copy.is-done .kicker,
 .hero-copy.is-done h1,
+.hero-copy.is-done .hero-line,
 .hero-copy.is-done .deck,
 .hero-copy.is-done .hero-actions .btn,
 .hero-copy.is-done .hero-actions .text-btn {
@@ -535,8 +604,10 @@ main, .footer { position: relative; z-index: 2; }
 .share-copy .text-btn { display: inline-flex; margin-top: 22px; }
 .share-held {
   display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-  padding: 36px 0; border-left: 1px solid rgba(224, 176, 122, 0.5); background: #0c0a09;
+  padding: 36px 0; border-left: 1px solid rgba(196, 162, 104, 0.55); background: var(--coffee); color: var(--ivory);
 }
+.tone-ivory .share-held p,
+.tone-ivory .share-held li { color: var(--gold); }
 .share-held p, .share-held li {
   margin: 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--copper); text-align: center; line-height: 1.5;
@@ -1031,8 +1102,9 @@ main, .footer { position: relative; z-index: 2; }
   .ways { height: 230vh; }
   .ways-pin {
     position: sticky; top: 0; height: 100svh; overflow: hidden;
-    display: flex; flex-direction: column; background: var(--void);
+    display: flex; flex-direction: column; background: var(--forest);
   }
+  .hero-scroll { display: none; }
   .ways-top { padding: 84px var(--gutter) 12px; }
   .ways-top h2 { font-size: clamp(2.3rem, 9vw, 3.1rem); }
   .ways-gates { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -1319,7 +1391,7 @@ main, .footer { position: relative; z-index: 2; }
   transform: translate(-50%, -50%); border-radius: 50%; background: var(--copper);
   box-shadow: 0 0 0 6px rgba(224, 176, 122, 0.18);
 }
-.origin-pin.is-on::after { background: var(--cherry); box-shadow: 0 0 0 8px rgba(225, 6, 0, 0.22); }
+.origin-pin.is-on::after { background: var(--cherry); box-shadow: 0 0 0 8px rgba(150, 31, 50, 0.22); }
 @media (max-width: 699px) {
   .origin-pin span {
     width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
@@ -1378,7 +1450,7 @@ main, .footer { position: relative; z-index: 2; }
   text-shadow: 0 1px 10px rgba(7, 6, 5, 0.85); z-index: 1;
 }
 .journey-panel.is-on {
-  box-shadow: 0 28px 48px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(224, 176, 122, 0.96);
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.62), 0 0 0 1.5px var(--gold), 0 18px 28px rgba(196, 162, 104, 0.18);
 }
 .journey-foot {
   position: absolute; left: 28px; right: 28px; bottom: 22px; z-index: 50;
