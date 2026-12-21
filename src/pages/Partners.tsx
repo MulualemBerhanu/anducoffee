@@ -20,7 +20,7 @@ export default function Partners() {
   const address = addressOf(garden);
 
   useEffect(() => {
-    document.title = "Partners — Andu Coffee";
+    document.title = "Partners — Teke Coffee";
   }, []);
 
   function moveGarden(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -39,16 +39,15 @@ export default function Partners() {
           <p className="kicker">The Garden Return</p>
           <h1 id="partners-title">As much as 88% returns to the garden.</h1>
           <p className="deck">
-            Ethiopian rules let a grower with two hectares or more export under their own name. The hard
-            part is the market and the paperwork. Andu finds the roaster, sends the sample, grades the
-            lot, and carries the export. A contract is accepted only when the grower agrees the price.
-            The coffee is sold under the garden’s name.
+            Growers with at least two hectares sell under their own garden name. Teke finds the buyer,
+            sends the sample, and grades the lot. A contract is accepted only when the grower agrees the
+            price. The coffee is sold under the garden’s name.
           </p>
           <Link className="text-btn" to="/samples">
             Request a garden lot
           </Link>
         </div>
-        <aside className="return-aside" aria-label="Andu's share">
+        <aside className="return-aside" aria-label="Teke's share">
           <p className="giant" aria-hidden="true">
             88<span>%</span>
           </p>
@@ -56,7 +55,7 @@ export default function Partners() {
             <div className="return-meter" aria-hidden="true">
               <i />
             </div>
-            <p>Andu’s share covers the sample, the grade, and the export.</p>
+            <p>Teke’s share covers the sample, the grade, and the export.</p>
           </div>
         </aside>
       </section>

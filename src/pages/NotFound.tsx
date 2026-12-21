@@ -6,7 +6,7 @@ const waiting = lots.filter((lot) => lot.status === "Sample ready").slice(0, 3);
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = "Not on the sheet — Andu Coffee";
+    document.title = "Not on the sheet — Teke Coffee";
   }, []);
 
   return (

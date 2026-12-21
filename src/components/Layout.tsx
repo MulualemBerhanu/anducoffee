@@ -124,7 +124,7 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="nav is-ready">
-        <NavLink to="/" end className="logo-link" aria-label="Andu Coffee, home">
+        <NavLink to="/" end className="logo-link" aria-label="Teke Coffee, home">
           <Logo />
         </NavLink>
         <nav className="nav-links" aria-label="Primary">
@@ -167,7 +167,7 @@ export default function Layout() {
           </NavLink>
           <p className="menu-foot">
             Addis Ababa
-            <a href="mailto:hello@anducoffee.com">hello@anducoffee.com</a>
+            <a href="mailto:hello@tekecoffee.com">hello@tekecoffee.com</a>
           </p>
         </div>
       ) : null}
@@ -177,7 +177,7 @@ export default function Layout() {
       <footer className="footer" data-motion="drift" {...(open ? { inert: true } : {})}>
         <div className="footer-lead">
           <Logo />
-          <p>Producer and exporter. The lab is in Addis Ababa. The gardens are east of the Rift.</p>
+          <p>Producer. The lab is in Addis Ababa. The gardens are east of the Rift.</p>
         </div>
         <div className="footer-grid">
           <nav aria-label="Footer">
@@ -192,7 +192,7 @@ export default function Layout() {
             <p>
               Addis Ababa
               <br />
-              <a href="mailto:hello@anducoffee.com">hello@anducoffee.com</a>
+              <a href="mailto:hello@tekecoffee.com">hello@tekecoffee.com</a>
             </p>
           </div>
           <div>
@@ -200,7 +200,7 @@ export default function Layout() {
             {joined ? (
               <p role="status">
                 Saved on this page for {sheetEmail}. The offer sheet is not emailed yet — write
-                hello@anducoffee.com to be added.
+                hello@tekecoffee.com to be added.
               </p>
             ) : (
               <form onSubmit={onSheet} noValidate>
@@ -234,7 +234,7 @@ export default function Layout() {
           </div>
         </div>
         <div className="footer-base">
-          <p>© {new Date().getFullYear()} Andu Coffee</p>
+          <p>© {new Date().getFullYear()} Teke Coffee</p>
         </div>
       </footer>
     </div>

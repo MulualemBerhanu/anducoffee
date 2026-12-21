@@ -30,7 +30,7 @@ export default function Home() {
   const [way, setWay] = useState(0);
 
   useEffect(() => {
-    document.title = "Andu Coffee — Green from the garden";
+    document.title = "Teke Coffee — Green from the garden";
     const video = videoRef.current;
     if (!video) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -227,11 +227,11 @@ export default function Home() {
         />
         <div className="hero-shade" />
         <div className="hero-copy is-done">
-          <p className="kicker">Producer and exporter · Ethiopia</p>
-          <h1>Andu</h1>
+          <p className="kicker">Producer · Ethiopia</p>
+          <h1>Teke</h1>
           <p className="deck">
-            Andu is a producer and exporter of Ethiopian green coffee. Garden lots from Yirgacheffe,
-            Sidama, Guji, and West Arsi, cupped in Addis Ababa and shipped as green coffee.
+            Teke is a producer of Ethiopian green coffee. Garden lots from Yirgacheffe, Sidama, Guji,
+            and West Arsi, cupped in Addis Ababa.
           </p>
           <div className="hero-actions">
             <Link className="btn" to="/lots">
@@ -343,7 +343,7 @@ export default function Home() {
             </figcaption>
           </figure>
           <figure className="roast-skin is-fire">
-            <img src="/images/green.jpg" alt="A pile of unroasted green coffee" />
+            <img src="/images/green.jpg" alt="A pile of green coffee" />
             <figcaption>
               <span>02</span>
               Green
@@ -359,8 +359,7 @@ export default function Home() {
               <span> Green in the sack.</span>
             </h2>
             <p className="deck">
-              The cherry is the harvest. Andu dries, mills, and cups, then ships the green. The sack
-              leaves as green coffee.
+              The cherry is the harvest. Teke dries, mills, and cups the green. The sack is green coffee.
             </p>
           </div>
           <button
@@ -406,30 +405,29 @@ export default function Home() {
               <div
                 className="share-meter"
                 role="img"
-                aria-label="As much as 88 percent of the export price can return to the garden. Andu's share covers the sample, the grade, and the export. The price is agreed with the grower. It is not a guaranteed rate."
+                aria-label="As much as 88 percent of the price can return to the garden. Teke's share covers the sample and the grade. The price is agreed with the grower. It is not a guaranteed rate."
               >
                 <span className="share-fill" />
                 <span className="share-rest" />
               </div>
               <p className="share-legend">
                 <span>Garden, as much as 88%</span>
-                <span>Andu's share</span>
+                <span>Teke's share</span>
               </p>
               <p className="deck">
-                Andu keeps a transparent share for the sample, the grade, and the export. Nothing is final
-                until the grower agrees the price.
+                Teke keeps a transparent share for the sample and the grade. Nothing is final until the
+                grower agrees the price.
               </p>
               <Link className="text-btn" to="/partners">
                 The partnership
               </Link>
             </div>
           </div>
-          <aside className="share-held" aria-label="Andu's share">
-            <p>Andu's share</p>
+          <aside className="share-held" aria-label="Teke's share">
+            <p>Teke's share</p>
             <ul>
               <li>Sample</li>
               <li>Grade</li>
-              <li>Export</li>
             </ul>
           </aside>
         </div>
@@ -461,7 +459,7 @@ export default function Home() {
 
       <section className="invite" aria-labelledby="invite-title">
         <div className="invite-copy">
-          <p className="kicker">For roasters</p>
+          <p className="kicker">For buyers</p>
           <h2 id="invite-title">Request a sample.</h2>
           <p className="deck">
             Samples leave from the lab in Addis Ababa. Name Buleye, Cheri, Halo, or any lot on the sheet.

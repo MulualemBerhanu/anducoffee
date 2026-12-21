@@ -179,7 +179,7 @@ export const paths = [
     num: "01",
     title: "Single gardens",
     kicker: "The Garden Return",
-    text: "Growers with at least two hectares sell under their own garden name. Andu finds the roaster, sends the sample, grades the lot, and carries the export. As much as eighty-eight percent of the price returns to the garden. A contract is accepted only when the grower agrees the number.",
+    text: "Growers with at least two hectares sell under their own garden name. Teke finds the buyer, sends the sample, and grades the lot. As much as eighty-eight percent of the price returns to the garden. A contract is accepted only when the grower agrees the number.",
     href: "/partners",
     link: "Meet the program",
   },
@@ -188,7 +188,7 @@ export const paths = [
     num: "02",
     title: "Stations",
     kicker: "Four hills",
-    text: "Where one garden cannot fill a shipment, a station can. Ripe cherries from neighboring plots are collected the same day and processed washed, honey, natural, or as a small experiment — at Idido, Cheri, Hambela, and Nensebo.",
+    text: "Where one garden cannot fill a lot, a station can. Ripe cherries from neighboring plots are collected the same day and processed washed, honey, natural, or as a small experiment — at Idido, Cheri, Hambela, and Nensebo.",
     href: "/origins",
     link: "Visit the stations",
   },
@@ -197,7 +197,7 @@ export const paths = [
     num: "03",
     title: "Estate gardens",
     kicker: "Planted for a long harvest",
-    text: "Andu is planting gardens of its own, beginning in Gedeo, with a second site underway in Hambela. Around each estate, an out-grower circle invites neighboring smallholders to pick and feed the soil to the same standard.",
+    text: "Teke is planting gardens of its own, beginning in Gedeo, with a second site underway in Hambela. Around each estate, an out-grower circle invites neighboring smallholders to pick and feed the soil to the same standard.",
     href: "/story",
     link: "Read the house",
   },
@@ -246,7 +246,7 @@ export const stations = [
     altitude: "2,010 m",
     process: "Natural",
     sensory: "Tropical fruit, honeycomb, tea",
-    text: "Nensebo is the coffee woreda of Arsi, pressed against the Sidama highlands. Grain country surrounds it. The coffee is a highland exception: cooler nights, a long dry, and naturals with a tropical, honeyed cup. The woreda came to many roasters through the Cup of Excellence. We treat it as its own origin, not as a footnote to its famous neighbors.",
+    text: "Nensebo is the coffee woreda of Arsi, pressed against the Sidama highlands. Grain country surrounds it. The coffee is a highland exception: cooler nights, a long dry, and naturals with a tropical, honeyed cup. The woreda became known through the Cup of Excellence. We treat it as its own origin, not as a footnote to its famous neighbors.",
   },
 ] as const;
 
@@ -294,17 +294,17 @@ export const steps = [
   {
     id: "cup",
     title: "Quality control & cupping",
-    text: "Cup representative samples for aroma, flavor, acidity, body, and overall quality. A sample roast is for testing only.",
+    text: "Cup representative samples for aroma, flavor, acidity, body, and overall quality.",
   },
   {
     id: "pack",
     title: "Packaging",
-    text: "Pack the approved green coffee in export bags.",
+    text: "Pack the approved green coffee in sacks.",
   },
   {
     id: "sell",
     title: "Sales & contracting",
-    text: "Meet the roaster, send the sample, agree the price, and close the sale.",
+    text: "Meet the buyer, send the sample, agree the price, and close the sale.",
   },
 ] as const;
 
@@ -326,7 +326,7 @@ export const practices = [
 export const standards = [
   {
     title: "Origin",
-    text: "Exported as Ethiopian coffee, traceable to zone, woreda, kebele, and garden.",
+    text: "Ethiopian coffee, traceable to zone, woreda, kebele, and garden.",
   },
   {
     title: "SCA protocol",
@@ -343,15 +343,15 @@ export const storySections = [
     id: "line",
     heading: "One line, from tree to sack",
     paragraphs: [
-      "Andu exists to carry a garden's green coffee out with its name intact. Too many coffees change hands until the only name left is a region. We keep the other names: the zone, the woreda, the kebele, the garden, the day the cherry came in.",
-      "The export office and the cupping lab are in Addis Ababa. The work of the harvest is east of the Rift, on volcanic soils that have long given Ethiopia its most celebrated cups. We cannot swear the ash is the reason. We can taste the result.",
+      "Teke exists to carry a garden's green coffee out with its name intact. Too many coffees change hands until the only name left is a region. We keep the other names: the zone, the woreda, the kebele, the garden, the day the cherry came in.",
+      "The cupping lab is in Addis Ababa. The work of the harvest is east of the Rift, on volcanic soils that have long given Ethiopia its most celebrated cups. We cannot swear the ash is the reason. We can taste the result.",
     ],
   },
   {
     id: "sources",
     heading: "Three ways a lot begins",
     paragraphs: [
-      "Some coffees are single gardens, sold under the grower’s own name through the Garden Return. Some are station lots, built from neighboring plots and processed under one roof. Some, in the seasons ahead, will be estate coffees from gardens Andu is planting now.",
+      "Some coffees are single gardens, sold under the grower’s own name through the Garden Return. Some are station lots, built from neighboring plots and processed under one roof. Some, in the seasons ahead, will be estate coffees from gardens Teke is planting now.",
       "The first estate is underway in Gedeo. A second is being prepared in Hambela, Guji. Wherever we plant, we also open an out-grower circle, so smallholders beside the estate can work to the same picking and soil standard and still sell as themselves.",
     ],
   },
@@ -376,7 +376,7 @@ export const storySections = [
     heading: "What we return to the grower",
     paragraphs: [
       "A station is also a place of work — through the harvest, and in the quieter months of milling, maintenance, and planting. The larger promise is the Garden Return.",
-      "A grower with two hectares or more can export under their own name. Andu is their agent: we find the market, send samples, cup and grade, and handle the paperwork of shipment. We keep a transparent share for that work. As much as eighty-eight percent of the export price goes back to the garden. Nothing is final until the grower agrees the price, and the buyer can see how the number was made.",
+      "A grower with two hectares or more can sell under their own name. Teke finds the market, sends samples, and cups and grades the lot. We keep a transparent share for that work. As much as eighty-eight percent of the price goes back to the garden. Nothing is final until the grower agrees the price, and the buyer can see how the number was made.",
     ],
   },
 ] as const;
@@ -384,19 +384,19 @@ export const storySections = [
 export const principles = [
   {
     title: "Price, in the open",
-    text: "Andu’s share covers the market, the sample, the grade, and the export. The rest returns to the garden. Contracts move only when the grower accepts the price. The coffee is sold under the garden’s name.",
+    text: "Teke’s share covers the sample and the grade. The rest returns to the garden. Contracts move only when the grower accepts the price. The coffee is sold under the garden’s name.",
   },
   {
     title: "Traceable to the tree line",
     text: "Every single-garden lot can be followed to state, zone, woreda, kebele, and garden. Station lots name the mill, the altitude, and the process. If we cannot say where it stood, we do not put it on the sheet.",
   },
   {
-    title: "A cup worth shipping",
-    text: "We connect roasters with gardens that already care about picking and drying. Every offer is cupped in Addis. If it does not clear a specialty standard, it does not carry an Andu lot code.",
+    title: "A cup worth the name",
+    text: "We connect buyers with gardens that already care about picking and drying. Every offer is cupped in Addis. If it does not clear a specialty standard, it does not carry a Teke lot code.",
   },
 ] as const;
 
-export const volumes = ["A first sample", "One container", "A season’s program"] as const;
+export const volumes = ["A first sample", "Several bags", "A season’s program"] as const;
 
 export const credits = [
   { name: "Ripe cherry", author: "Roger Burger", license: "CC0" },

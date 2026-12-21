@@ -13,7 +13,7 @@ export default function Lots() {
   const [picked, setPicked] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Lots — Andu Coffee";
+    document.title = "Lots — Teke Coffee";
   }, []);
 
   useEffect(() => {
@@ -67,13 +67,13 @@ export default function Lots() {
           <p className="kicker">Offer sheet · harvest 2026/27</p>
           <h1 id="lots-title">The lots.</h1>
           <p className="deck">
-            Green coffee for roasters. Scores are cupped in Addis on the SCA protocol. Open a row for
-            the cup, then request the sample.
+            Green coffee for buyers. Scores are cupped in Addis on the SCA protocol. Open a row for the
+            cup, then request the sample.
           </p>
         </div>
         <figure className="stage-plate">
           <img src="/images/cupping-lab.jpg" alt="" />
-          <figcaption>Cupping table · generated for Andu</figcaption>
+          <figcaption>Cupping table · generated for Teke</figcaption>
         </figure>
       </section>
 

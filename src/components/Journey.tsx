@@ -10,9 +10,9 @@ const stills = {
   wash: { src: "/images/journey/washing.jpg", alt: "Parchment coffee rinsing in a washing channel" },
   dry: { src: "/images/drying-beds.jpg", alt: "Raised beds of drying coffee" },
   rest: { src: "/images/journey/resting.jpg", alt: "Dried parchment coffee resting in a store" },
-  cup: { src: "/images/cupping-lab.jpg", alt: "Cupping bowls lined up for tasting" },
-  pack: { src: "/images/journey/ship.jpg", alt: "Green coffee packed in jute export sacks" },
-  sell: { src: "/images/journey/sales.jpg", alt: "Sample bags of green coffee prepared for a roaster" },
+  cup: { src: "/images/cupping-lab.jpg", alt: "Green coffee set out for a quality check" },
+  pack: { src: "/images/journey/ship.jpg", alt: "Green coffee packed in jute sacks" },
+  sell: { src: "/images/journey/sales.jpg", alt: "Sample bags of green coffee prepared for a buyer" },
 } as const;
 
 function Icon({ id }: { id: (typeof steps)[number]["id"] }) {

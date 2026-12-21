@@ -3,7 +3,7 @@ export function Logo() {
     <span className="logo">
       <img src="/images/bean-mark.png" alt="" width={34} height={34} />
       <span>
-        <strong>Andu</strong>
+        <strong>Teke</strong>
         <small>Coffee</small>
       </span>
     </span>

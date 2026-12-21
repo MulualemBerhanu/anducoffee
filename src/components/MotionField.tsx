@@ -165,10 +165,10 @@ export default function MotionField() {
       frame = requestAnimationFrame(tick);
     };
 
-    Promise.all([loadImage("/motion/cherry.png"), loadImage("/motion/roast.png")])
-      .then(([cherry, roast]) => {
+    Promise.all([loadImage("/motion/cherry.png"), loadImage("/images/green.jpg")])
+      .then(([cherry, green]) => {
         if (!alive) return;
-        sprites = [knockOut(cherry), knockOut(roast)];
+        sprites = [knockOut(cherry), knockOut(green)];
         particles.forEach((particle) => {
           particle.x = particle.x * window.innerWidth;
           particle.y = particle.y * window.innerHeight;

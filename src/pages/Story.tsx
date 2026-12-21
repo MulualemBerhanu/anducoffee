@@ -10,7 +10,7 @@ export default function Story() {
   const chosen = paths[path];
 
   useEffect(() => {
-    document.title = "Story — Andu Coffee";
+    document.title = "Story — Teke Coffee";
   }, []);
 
   useEffect(() => {
@@ -76,13 +76,13 @@ export default function Story() {
           <p className="kicker">The house</p>
           <h1 id="story-title">Coffee, kept in one line of sight.</h1>
           <p className="deck">
-            Andu is a vertically integrated producer and exporter. We cup in Addis Ababa and work the
-            harvest east of the Rift, where coffee still grows in the shade of a family plot.
+            Teke is a producer of Ethiopian green coffee. We cup in Addis Ababa and work the harvest
+            east of the Rift, where coffee still grows in the shade of a family plot.
           </p>
         </div>
         <figure className="stage-plate">
           <img src="/images/shade-garden.jpg" alt="" />
-          <figcaption>Shade garden · generated for Andu</figcaption>
+          <figcaption>Shade garden · generated for Teke</figcaption>
         </figure>
       </section>
 

@@ -19,7 +19,7 @@ export default function Origins() {
   const active = stations[here];
 
   useEffect(() => {
-    document.title = "Origins — Andu Coffee";
+    document.title = "Origins — Teke Coffee";
   }, []);
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function Origins() {
         </div>
         <figure className="stage-plate">
           <img src="/images/drying-beds.jpg" alt="" />
-          <figcaption>Raised beds · generated for Andu</figcaption>
+          <figcaption>Raised beds · generated for Teke</figcaption>
         </figure>
       </section>
 

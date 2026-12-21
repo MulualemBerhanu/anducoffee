@@ -27,7 +27,7 @@ export default function Samples() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    document.title = "Request a sample — Andu Coffee";
+    document.title = "Request a sample — Teke Coffee";
   }, []);
 
   useEffect(() => {
@@ -77,14 +77,14 @@ export default function Samples() {
             <p className="kicker">Contact · samples</p>
             <h1>Request a sample.</h1>
             <p className="deck">
-              For roasters and importers. Tell us the lot, the volume you have in mind, and where the
-              sample should go. We cup in Addis Ababa before a sack is offered.
+              For buyers. Tell us the lot, the volume you have in mind, and where the sample should go.
+              We cup in Addis Ababa before a sack is offered.
             </p>
           </header>
           <article className="ticket">
             <figure className="ticket-still">
               <img src="/images/leaf-and-green.jpg" alt="" />
-              <figcaption>Green coffee · generated for Andu</figcaption>
+              <figcaption>Green coffee · generated for Teke</figcaption>
             </figure>
             <div className="ticket-perf" aria-hidden="true" />
             <div className="ticket-body">
@@ -120,7 +120,7 @@ export default function Samples() {
             <div>
               <dt>Email</dt>
               <dd>
-                <a href="mailto:hello@anducoffee.com">hello@anducoffee.com</a>
+                <a href="mailto:hello@tekecoffee.com">hello@tekecoffee.com</a>
               </dd>
             </div>
             <div>
@@ -140,7 +140,7 @@ export default function Samples() {
               Held here for {email}{chosen.length > 0 ? `, covering ${chosen.map((lot) => lot.name).join(", ")}` : ""}.{" "}
               {help ? "You also asked the lab to suggest lots. " : "The cupping would follow the lots you named. "}
               This form does not send email yet. Write{" "}
-              <a href="mailto:hello@anducoffee.com">hello@anducoffee.com</a> to reach the Addis lab now.
+              <a href="mailto:hello@tekecoffee.com">hello@tekecoffee.com</a> to reach the Addis lab now.
             </p>
             <button
               type="button"
