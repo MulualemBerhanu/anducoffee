@@ -101,9 +101,10 @@ function HeroFilm({ heroRef }: { heroRef: RefObject<HTMLElement | null> }) {
   }
 
   const label = playback === "ended" ? "Replay the film" : playback === "playing" ? "Pause the film" : "Play the film";
+  const sack = progress >= 0.72;
 
   return (
-    <section ref={heroRef} className="hero-film" data-motion="still">
+    <section ref={heroRef} className={sack ? "hero-film is-sack" : "hero-film"} data-motion="still">
       {still ? (
         <img
           className="hero-video"
@@ -120,10 +121,10 @@ function HeroFilm({ heroRef }: { heroRef: RefObject<HTMLElement | null> }) {
           preload="metadata"
           aria-label="A ripe coffee cherry is picked by hand, then the picture cuts to green coffee settling in a jute sack."
         >
-          <source media="(max-width: 699px)" src="/video/origin-portrait.webm" type="video/webm" />
-          <source media="(max-width: 699px)" src="/video/origin-portrait.mp4" type="video/mp4" />
-          <source src="/video/origin.webm" type="video/webm" />
-          <source src="/video/origin-web.mp4" type="video/mp4" />
+          <source media="(max-width: 699px)" src="/video/origin-portrait.webm?v=olive1" type="video/webm" />
+          <source media="(max-width: 699px)" src="/video/origin-portrait.mp4?v=olive1" type="video/mp4" />
+          <source src="/video/origin.webm?v=olive1" type="video/webm" />
+          <source src="/video/origin-web.mp4?v=olive1" type="video/mp4" />
         </video>
       )}
       <div className="hero-shade" />
