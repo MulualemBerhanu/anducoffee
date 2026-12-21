@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router-dom";
-import { lots, paths } from "../data/content";
+import { lots } from "../data/content";
 import Contours from "../components/Contours";
 import Journey from "../components/Journey";
+import PathsOfOrigin from "../components/PathsOfOrigin";
 import LotLedger from "../components/LotLedger";
 import OriginMap from "../components/OriginMap";
 
 const featuredIds = ["buleye-019", "cheri-011", "halo-021"];
 const quoteWords = ["A", "cherry", "should", "arrive", "with", "its", "name", "intact"];
-const pathStills = {
-  gardens: { src: "/images/cluster.jpg", caption: "Cherry cluster" },
-  stations: { src: "/images/cherry.jpg", caption: "Ripe cherry" },
-  estates: { src: "/images/green.jpg", caption: "Green coffee" },
-} as const;
 const passingCherries = [
   { id: "left", x: 0.26, size: 44, spin: -12, restX: 0.78, restY: 0.16 },
   { id: "mid", x: 0.58, size: 32, spin: 8, restX: 0.9, restY: 0.48 },
@@ -187,9 +183,7 @@ export default function Home() {
   const seamRef = useRef(50);
   const quoteRef = useRef<HTMLElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
-  const waysRef = useRef<HTMLElement>(null);
   const [quoteIn, setQuoteIn] = useState(false);
-  const [way, setWay] = useState(0);
 
   useEffect(() => {
     document.title = "Teke Coffee — Green from the garden";
@@ -261,70 +255,6 @@ export default function Home() {
     };
   }, []);
 
-  useEffect(() => {
-    const root = waysRef.current;
-    if (!root) return;
-    const gates = Array.from(root.querySelectorAll<HTMLElement>(".ways-gate"));
-    let frame = 0;
-    let current = 0;
-    const place = () => {
-      const wide = window.matchMedia("(min-width: 900px)").matches;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) {
-        gates.forEach((gate) => gate.style.setProperty("--open", "1"));
-        return;
-      }
-      if (!wide) {
-        const scrollable = root.offsetHeight - window.innerHeight;
-        const progress = scrollable > 0 ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / scrollable)) : 0;
-        const next = Math.min(gates.length - 1, Math.floor(progress * gates.length * 0.999));
-        if (next !== current) {
-          current = next;
-          setWay(next);
-        }
-        return;
-      }
-      const scrollable = root.offsetHeight - window.innerHeight;
-      const progress = scrollable > 0 ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / scrollable)) : 0;
-      root.style.setProperty("--ways-p", progress.toFixed(3));
-      const chapter = 1 / gates.length;
-      const fade = 0.1;
-      const opens = gates.map((_, index) => {
-        const start = index * chapter;
-        const end = start + chapter;
-        if (progress <= start) return Math.max(0, 1 - (start - progress) / fade);
-        if (progress >= end) return Math.max(0, 1 - (progress - end) / fade);
-        return 1;
-      });
-      const weighted = opens.map((open) => open ** 2);
-      const sum = weighted.reduce((total, value) => total + value, 0) || 1;
-      weighted.forEach((value, index) => {
-        root.style.setProperty(`--w${index}`, `${(0.16 + (value / sum) * 1.85).toFixed(3)}fr`);
-        gates[index]?.style.setProperty("--open", opens[index].toFixed(3));
-      });
-      let next = current;
-      weighted.forEach((value, index) => {
-        if (index !== current && value > weighted[current] + 0.05) next = index;
-      });
-      if (next !== current) {
-        current = next;
-        setWay(next);
-      }
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(place);
-    };
-    place();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   function setSeam(next: number) {
     const stage = roastRef.current;
     if (!stage) return;
@@ -340,27 +270,6 @@ export default function Home() {
     const box = stage.getBoundingClientRect();
     if (box.width <= 0) return;
     setSeam(((clientX - box.left) / box.width) * 100);
-  }
-
-  function openWay(index: number) {
-    const root = waysRef.current;
-    if (!root) return;
-    const wide = window.matchMedia("(min-width: 900px)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!wide) {
-      if (reduce) {
-        setWay(index);
-        return;
-      }
-      const scrollable = root.offsetHeight - window.innerHeight;
-      const top = window.scrollY + root.getBoundingClientRect().top;
-      window.scrollTo({ top: top + scrollable * ((index + 0.5) / paths.length), behavior: "smooth" });
-      return;
-    }
-    if (reduce) return;
-    const scrollable = root.offsetHeight - window.innerHeight;
-    const top = window.scrollY + root.getBoundingClientRect().top;
-    window.scrollTo({ top: top + scrollable * ((index + 0.5) / paths.length), behavior: "smooth" });
   }
 
   const featured = featuredIds
@@ -397,58 +306,7 @@ export default function Home() {
         <p className="deck">Not as a blend of a dozen hands. Red on the branch. Named in the sack.</p>
       </section>
 
-      <section ref={waysRef} className="ways tone-forest seam-coffee" aria-labelledby="ways-title">
-        <div className="ways-pin">
-          <header className="ways-top">
-            <div>
-              <p className="kicker">Three beginnings</p>
-              <h2 id="ways-title">How a lot is born.</h2>
-            </div>
-            <div className="ways-jump" role="group" aria-label="Choose a beginning">
-              {paths.map((path, index) => (
-                <button key={path.id} type="button" aria-pressed={way === index} onClick={() => openWay(index)}>
-                  <span>{path.num}</span>
-                  {path.title}
-                </button>
-              ))}
-            </div>
-            <i className="ways-rule" aria-hidden="true" />
-          </header>
-          <div className="ways-gates">
-            {paths.map((path, index) => {
-              const still = pathStills[path.id];
-              return (
-                <article key={path.id} className={way === index ? "ways-gate is-open" : "ways-gate"}>
-                  <img src={still.src} alt="" />
-                  <div className="ways-veil" />
-                  <p className="ways-ghost" aria-hidden="true">
-                    {path.num}
-                  </p>
-                  <button
-                    type="button"
-                    className="ways-spine"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    onClick={() => openWay(index)}
-                  >
-                    <span className="ways-spine-num">{path.num}</span>
-                    <span className="ways-spine-name">{path.title}</span>
-                  </button>
-                  <div className="ways-gate-copy">
-                    <p className="ways-caption">{still.caption}</p>
-                    <h3>{path.title}</h3>
-                    <p className="way-kicker">{path.kicker}</p>
-                    <p className="deck">{path.text}</p>
-                    <Link className="text-btn" to={path.href}>
-                      {path.link}
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <PathsOfOrigin />
 
       <OriginMap />
 

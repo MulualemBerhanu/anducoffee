@@ -318,6 +318,63 @@ export const steps = [
   },
 ] as const;
 
+export type StepId = (typeof steps)[number]["id"];
+export type PathwayId = "washed" | "natural" | "honey";
+
+export const pathways: Record<
+  PathwayId,
+  {
+    label: string;
+    line: string;
+    stages: readonly StepId[];
+    titles?: Partial<Record<StepId, string>>;
+    leads?: Partial<Record<StepId, string>>;
+    details?: Partial<Record<StepId, string>>;
+  }
+> = {
+  washed: {
+    label: "Washed",
+    line: "Skin off, mucilage rinsed away, dried as parchment.",
+    stages: ["plant", "harvest", "collect", "sort", "pulp", "wash", "dry", "rest", "hull", "mill", "cup", "pack", "sell"],
+    titles: { mill: "Sorting & grading" },
+    leads: { pulp: "The skin comes off", wash: "The mucilage is rinsed away", dry: "Dried as parchment", hull: "The parchment comes away" },
+    details: {
+      dry: "Washed lots reach the beds as clean parchment, with the mucilage already rinsed away.",
+      hull: "In a washed lot, hulling takes off the dried parchment.",
+    },
+  },
+  natural: {
+    label: "Natural",
+    line: "The whole cherry dries with the fruit and skin still on.",
+    stages: ["plant", "harvest", "collect", "sort", "dry", "rest", "hull", "mill", "cup", "pack", "sell"],
+    titles: { mill: "Sorting & grading" },
+    leads: { dry: "Dried as whole cherry", hull: "The dried cherry comes away" },
+    details: {
+      dry: "A natural keeps the fruit. It skips pulping and washing, and the whole cherry goes to the beds.",
+      hull: "In a natural, hulling takes off the dried cherry: skin, fruit, and parchment together.",
+    },
+  },
+  honey: {
+    label: "Honey",
+    line: "Skin off, some mucilage kept, dried as parchment.",
+    stages: ["plant", "harvest", "collect", "sort", "pulp", "dry", "rest", "hull", "mill", "cup", "pack", "sell"],
+    titles: { mill: "Sorting & grading" },
+    leads: { pulp: "The skin comes off", dry: "Dried with the mucilage kept", hull: "The parchment comes away" },
+    details: {
+      pulp: "Honey lots are pulped like washed lots, then go to the beds without the full wash.",
+      dry: "Honey lots keep some of the mucilage on the parchment while they dry. They are not washed first.",
+      hull: "In a honey lot, hulling takes off the dried parchment and what is left of the mucilage.",
+    },
+  },
+};
+
+export const stageNotes: Partial<Record<StepId, string>> = {
+  plant: "Where we plant, enset and indigenous trees go in with the coffee. Specialty lots are garden coffee: shade-grown, above 1,800 meters.",
+  cup: "A small sample is roasted in the lab only so it can be cupped. It is a quality check. The coffee Teke sells stays green.",
+  pack: "Approved lots are packed as green coffee, in sacks.",
+  sell: "Teke finds the buyer, sends the sample, and grades the lot. A contract is accepted only when the grower agrees the number.",
+};
+
 export const practices = [
   {
     title: "No seal we have not earned",
