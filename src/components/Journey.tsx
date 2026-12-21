@@ -600,9 +600,9 @@ export default function Journey() {
         <div className="orbit-end">
           <p>Every pathway ends here: a named lot, a sample, and a price the grower agrees.</p>
           <div className="orbit-end-actions">
-            <a className="btn btn-fill" href="#offer-title">
-              See the three lots
-            </a>
+            <Link className="btn btn-fill" to="/lots">
+              Open the offer sheet
+            </Link>
             <Link className="text-btn" to="/samples">
               Request a sample
             </Link>

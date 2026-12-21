@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router-dom";
-import { lots } from "../data/content";
 import Contours from "../components/Contours";
 import Journey from "../components/Journey";
 import PathsOfOrigin from "../components/PathsOfOrigin";
-import LotLedger from "../components/LotLedger";
 import OriginMap from "../components/OriginMap";
 
-const featuredIds = ["buleye-019", "cheri-011", "halo-021"];
 const quoteWords = ["A", "cherry", "should", "arrive", "with", "its", "name", "intact"];
 const passingCherries = [
   { id: "left", x: 0.26, size: 44, spin: -12, restX: 0.78, restY: 0.16 },
@@ -272,10 +269,6 @@ export default function Home() {
     setSeam(((clientX - box.left) / box.width) * 100);
   }
 
-  const featured = featuredIds
-    .map((id) => lots.find((lot) => lot.id === id))
-    .filter((lot): lot is (typeof lots)[number] => Boolean(lot));
-
   return (
     <div className="page">
       <HeroFilm heroRef={heroRef} />
@@ -421,29 +414,7 @@ export default function Home() {
 
       <Journey />
 
-      <section className="scene offer-scene tone-ivory seam-coffee" aria-labelledby="offer-title">
-        <div className="scene-head">
-          <div>
-            <p className="kicker">Offer sheet · harvest 2026/27</p>
-            <h2 id="offer-title">Three lots, ready to cup.</h2>
-            <p className="deck">
-              Buleye, Cheri, and Halo. Scores are from the Addis lab. Open a row for the cup, then request
-              that lot.
-            </p>
-          </div>
-          <div className="offer-actions">
-            <Link className="btn btn-fill" to="/samples">
-              Request a sample
-            </Link>
-            <Link className="text-btn" to="/lots">
-              All lots
-            </Link>
-          </div>
-        </div>
-        <LotLedger lots={featured} layout="sheet" />
-      </section>
-
-      <section className="invite tone-forest seam-ivory" aria-labelledby="invite-title">
+      <section className="invite tone-ivory seam-coffee" aria-labelledby="invite-title">
         <div className="invite-copy">
           <p className="kicker">For buyers</p>
           <h2 id="invite-title">Request a sample.</h2>
