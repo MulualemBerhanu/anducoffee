@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { stations } from "../data/content";
 import { ethiopiaOutline, yirgaChefe } from "../data/ethiopia";
+import Contours from "./Contours";
 
 const station = stations.find((item) => item.id === "idido") ?? stations[0];
 
 export default function OriginMap() {
   return (
     <section className="origin-map tone-forest" aria-labelledby="map-title">
+      <Contours variant="field" />
       <div className="origin-copy">
         <p className="kicker">Ethiopia</p>
         <h2 id="map-title">Deri, Yirga Chefe.</h2>

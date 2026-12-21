@@ -12,6 +12,7 @@
   --copper: var(--gold);
   --warn: #ffb4a8;
   --serif: "Fraunces Variable", "Iowan Old Style", Palatino, Georgia, serif;
+  --ethiopic: "Noto Sans Ethiopic", "Noto Sans", sans-serif;
   --sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --step-kicker: 0.72rem;
@@ -252,18 +253,49 @@ main, .footer { position: relative; z-index: 2; }
 .menu-foot a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--copper); }
 
 .hero-film { position: relative; min-height: 100svh; background: #000; overflow: hidden; }
-.hero-video { width: 100%; height: 100svh; object-fit: cover; object-position: center 58%; }
+.hero-video { width: 100%; height: 100svh; object-fit: cover; object-position: center center; }
+.hero-prelude {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
+  pointer-events: none;
+}
+.hero-prelude img {
+  width: 78vmax; height: auto; transform-origin: center 46%;
+  animation: cherry-pull 5s cubic-bezier(0.45, 0, 0.15, 1) forwards;
+}
+@keyframes cherry-pull {
+  0% { transform: scale(2.35); opacity: 1; }
+  18% { transform: scale(1.9); opacity: 1; }
+  62% { transform: scale(0.78); opacity: 1; }
+  100% { transform: scale(0.28); opacity: 0; }
+}
+.hero-sun {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(ellipse 46% 58% at 82% 0%, rgba(255, 214, 156, 0.28), transparent 64%),
+    linear-gradient(118deg, transparent 46%, rgba(255, 220, 170, 0.07) 62%, transparent 78%);
+  animation: atmosphere 2.4s ease 3s forwards;
+}
+.hero-mist {
+  position: absolute; left: -8%; right: -8%; top: 28%; z-index: 2; height: 34%;
+  pointer-events: none; opacity: 0; filter: blur(10px);
+  background: linear-gradient(90deg, transparent, rgba(245, 241, 231, 0.22), rgba(245, 241, 231, 0.05), transparent);
+  animation: mist-settle 3.2s ease 3.3s forwards;
+}
+@keyframes atmosphere { to { opacity: 1; } }
+@keyframes mist-settle {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 0.7; transform: translateY(0); }
+}
 .hero-shade {
-  position: absolute; inset: auto 0 0 0; z-index: 2; height: 78%;
+  position: absolute; inset: auto 0 0 0; z-index: 3; height: 78%;
   background: linear-gradient(transparent, rgba(9, 8, 7, 0.42) 18%, rgba(9, 8, 7, 0.9) 52%, #090807);
   pointer-events: none;
 }
 .hero-copy {
-  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 7vh; z-index: 2;
-  max-width: 760px;
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 7vh; z-index: 4;
+  max-width: 40rem;
 }
 .hero-copy .kicker,
-.hero-copy h1,
 .hero-copy .deck,
 .hero-actions .btn,
 .hero-actions .text-btn {
@@ -275,6 +307,17 @@ main, .footer { position: relative; z-index: 2; }
 .hero-copy.is-in .deck { animation: hero-line 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) 1.7s forwards; }
 .hero-copy.is-in .hero-actions .btn { animation: hero-line 0.75s cubic-bezier(0.16, 0.84, 0.32, 1) 2.7s forwards; }
 .hero-copy.is-in .hero-actions .text-btn { animation: hero-line 0.8s cubic-bezier(0.16, 0.84, 0.32, 1) 3.55s forwards; }
+.origin-mark {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 12px;
+  color: var(--ivory); text-shadow: 0 2px 16px rgba(9, 8, 7, 0.7);
+}
+.origin-mark span[lang="am"] {
+  font-family: var(--ethiopic); font-size: 1.55rem; letter-spacing: 0.04em; line-height: 1.45;
+}
+.origin-mark i { width: 22px; height: 1px; background: var(--gold); }
+.origin-mark span[lang="en"] {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+}
 .hero-line {
   margin: 12px 0 0;
   max-width: 16em;
@@ -289,22 +332,30 @@ main, .footer { position: relative; z-index: 2; }
 .hero-copy h1,
 .hero-copy .deck { text-shadow: 0 2px 22px rgba(9, 8, 7, 0.72); }
 .hero-scroll {
-  position: absolute; right: var(--gutter); bottom: 7vh; z-index: 2;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  position: absolute; right: var(--gutter); bottom: 7vh; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
   color: var(--gold); text-decoration: none;
   font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
 }
-.hero-scroll i {
-  width: 1px; height: 56px;
-  background: linear-gradient(var(--gold), transparent);
-  animation: scroll-cue 1.8s ease-in-out infinite;
+.hero-scroll-well {
+  width: 22px; height: 36px; border: 1px solid rgba(196, 162, 104, 0.75); border-radius: 12px;
+  position: relative;
 }
-@keyframes scroll-cue {
-  0%, 100% { transform: scaleY(0.55); transform-origin: top; opacity: 0.45; }
-  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+.hero-scroll-well i {
+  position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px;
+  border-radius: 2px; background: var(--gold);
+  animation: scroll-bead 1.8s ease-in-out infinite;
+}
+.hero-scroll::after {
+  content: ""; width: 1px; height: 28px;
+  background: linear-gradient(var(--gold), transparent);
+}
+@keyframes scroll-bead {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
 }
 .hero-copy.is-done .kicker,
-.hero-copy.is-done h1,
 .hero-copy.is-done .hero-line,
 .hero-copy.is-done .deck,
 .hero-copy.is-done .hero-actions .btn,
@@ -313,7 +364,22 @@ main, .footer { position: relative; z-index: 2; }
   opacity: 1;
   transform: none;
 }
-.hero-copy h1 { font-size: clamp(5rem, 16vw, 12rem); }
+.hero-copy h1 {
+  width: fit-content; max-width: 100%; opacity: 1; transform: none;
+  font-size: clamp(3.4rem, 8vw, 7.2rem);
+  letter-spacing: -0.045em;
+  animation: wordmark 1.25s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+}
+.hero-copy h1::after {
+  content: ""; display: block; height: 1px; margin-top: 12px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left center;
+  animation: rule-draw 1.15s cubic-bezier(0.16, 0.84, 0.32, 1) 0.7s forwards;
+}
+@keyframes wordmark {
+  from { letter-spacing: 0.11em; opacity: 0.82; }
+  to { letter-spacing: -0.045em; opacity: 1; }
+}
+@keyframes rule-draw { to { transform: scaleX(1); } }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 22px; }
 .skip-flight {
   position: absolute; right: var(--gutter); bottom: 28px;
@@ -339,10 +405,11 @@ main, .footer { position: relative; z-index: 2; }
 .quote-scene {
   min-height: 0;
   align-content: start;
-  padding-top: clamp(28px, 5vh, 64px);
+  padding-top: clamp(108px, 14vh, 156px);
   padding-bottom: clamp(56px, 8vh, 100px);
   overflow: visible;
 }
+.quote-scene .contours { height: 92px; }
 .quote-scene h2 { max-width: 9em; font-size: clamp(3.2rem, 8vw, 7.4rem); }
 .quote-word {
   display: inline-block;
@@ -400,6 +467,22 @@ main, .footer { position: relative; z-index: 2; }
   animation: drop linear infinite;
 }
 .quote-scene h2, .quote-scene .deck { position: relative; z-index: 1; }
+.contours {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: 140px;
+  pointer-events: none;
+}
+.contours svg { display: block; width: 100%; height: 100%; }
+.contour {
+  fill: none; stroke: rgba(196, 162, 104, 0.72); stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.contours.is-drawn .contour { animation: contour-draw 2.6s cubic-bezier(0.16, 0.84, 0.32, 1) forwards; }
+.contours.is-drawn .contour:nth-child(2) { animation-delay: 0.18s; }
+.contours.is-drawn .contour:nth-child(3) { animation-delay: 0.36s; }
+.contours.is-drawn .contour:nth-child(4) { animation-delay: 0.54s; }
+.contours.is-field { inset: 0; height: auto; opacity: 0.42; }
+@keyframes contour-draw { to { stroke-dashoffset: 0; } }
 
 .ways { position: relative; }
 .ways-pin { position: relative; }
@@ -1076,7 +1159,12 @@ main, .footer { position: relative; z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .shower img, .panel-fruit, .orbit, .traveler, .hero-copy, .hero-copy .kicker, .hero-copy h1, .hero-copy .deck, .hero-actions .btn, .hero-actions .text-btn, .quote-word, .quote-cherry, .quote-land, .quote-scene .deck, .nav-links a, .menu a, .logo-link, .nav::after, .nav::before { animation: none !important; transition: none !important; }
+  .shower img, .panel-fruit, .orbit, .traveler, .hero-copy, .hero-copy .kicker, .hero-copy h1, .hero-copy h1::after, .hero-copy .deck, .hero-actions .btn, .hero-actions .text-btn, .hero-prelude img, .hero-sun, .hero-mist, .hero-scroll-well i, .contour, .quote-word, .quote-cherry, .quote-land, .quote-scene .deck, .nav-links a, .menu a, .logo-link, .nav::after, .nav::before { animation: none !important; transition: none !important; }
+  .hero-prelude { display: none; }
+  .hero-sun { opacity: 0.85; }
+  .hero-mist { opacity: 0.45; transform: none; }
+  .hero-copy h1::after { transform: none; }
+  .contour { stroke-dashoffset: 0; }
   .hero-copy, .hero-copy .kicker, .hero-copy h1, .hero-copy .deck, .hero-actions .btn, .hero-actions .text-btn, .quote-word, .quote-scene .deck,
   .nav.is-wait .logo-link, .nav-links a, .menu a { opacity: 1; transform: none; filter: none; }
   .nav::after { transform: scaleX(1); }
@@ -1104,7 +1192,10 @@ main, .footer { position: relative; z-index: 2; }
     position: sticky; top: 0; height: 100svh; overflow: hidden;
     display: flex; flex-direction: column; background: var(--forest);
   }
-  .hero-scroll { display: none; }
+  .hero-copy { bottom: 12vh; }
+  .hero-scroll {
+    display: flex; left: 50%; right: auto; bottom: 2.4vh; transform: translateX(-50%);
+  }
   .ways-top { padding: 84px var(--gutter) 12px; }
   .ways-top h2 { font-size: clamp(2.3rem, 9vw, 3.1rem); }
   .ways-gates { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -1367,6 +1458,8 @@ main, .footer { position: relative; z-index: 2; }
 }
 
 .origin-map, .journey { padding: clamp(72px, 12vh, 140px) 0; }
+.origin-map { position: relative; overflow: hidden; }
+.origin-copy, .origin-stage, .journey-head { position: relative; z-index: 1; }
 .origin-copy, .journey-head { padding: 0 var(--gutter); max-width: 42rem; }
 .origin-copy { margin-bottom: 28px; }
 .journey-head { margin-bottom: 28px; }

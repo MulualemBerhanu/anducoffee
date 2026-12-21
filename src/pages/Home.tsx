@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { lots, paths } from "../data/content";
+import Contours from "../components/Contours";
 import Journey from "../components/Journey";
 import LotLedger from "../components/LotLedger";
 import OriginMap from "../components/OriginMap";
@@ -28,7 +29,7 @@ export default function Home() {
   const waysRef = useRef<HTMLElement>(null);
   const [quoteIn, setQuoteIn] = useState(false);
   const [way, setWay] = useState(0);
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     document.title = "Teke Coffee — Green from the garden";
@@ -220,29 +221,33 @@ export default function Home() {
         {still ? (
           <img
             className="hero-video"
-            src="/images/hero-farm.jpg"
-            alt="The coffee farm across the highland, rows of bushes in the morning mist."
+            src="/images/hero-origin.jpg"
+            alt="A ripe red coffee cherry on the branch, with the left of the frame left dark."
           />
         ) : (
           <video
             ref={videoRef}
             className="hero-video"
-            src="/video/farm.mp4?v=back2"
-            poster="/images/hero-back.jpg"
+            src="/video/origin.mp4?v=origin1"
+            poster="/images/hero-origin.jpg"
             muted
             playsInline
             preload="auto"
-            aria-label="From behind a grower at the coffee trees, the view rises and opens onto the whole highland farm."
+            aria-label="A ripe coffee cherry is picked by hand, then the picture cuts to green coffee settling in a jute sack."
           />
         )}
+        <div className="hero-sun" aria-hidden="true" />
+        <div className="hero-mist" aria-hidden="true" />
         <div className="hero-shade" />
         <div className="hero-copy is-done">
-          <p className="kicker">Producer · Ethiopia</p>
-          <h1>Teke</h1>
-          <p className="hero-line">Rooted in Ethiopia. Defined by origin.</p>
-          <p className="deck">
-            Specialty green coffee, cultivated with care and connected directly to its origin.
+          <p className="origin-mark">
+            <span lang="am">ኢትዮጵያ</span>
+            <i aria-hidden="true" />
+            <span lang="en">Ethiopia</span>
           </p>
+          <h1>Teke Coffee</h1>
+          <p className="hero-line">Rooted in Ethiopia. Defined by origin.</p>
+          <p className="deck">Ethiopian specialty green coffee for roasters and importers worldwide.</p>
           <div className="hero-actions">
             <Link className="btn" to="/lots">
               Open the offer sheet
@@ -253,8 +258,10 @@ export default function Home() {
           </div>
         </div>
         <a className="hero-scroll" href="#named-cherry">
-          Scroll
-          <i />
+          <span>Scroll</span>
+          <span className="hero-scroll-well" aria-hidden="true">
+            <i />
+          </span>
         </a>
       </section>
 
@@ -266,6 +273,7 @@ export default function Home() {
       </div>
 
       <section id="named-cherry" ref={quoteRef} className={quoteIn ? "scene quote-scene tone-coffee seam-midnight is-in" : "scene quote-scene tone-coffee seam-midnight"}>
+        <Contours />
         <h2>
           {quoteWords.map((word, index) => (
             <span key={word} className="quote-word" style={{ animationDelay: `${index * 0.08}s` }}>
