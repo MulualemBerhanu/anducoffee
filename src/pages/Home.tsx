@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import { lots, paths } from "../data/content";
 import Contours from "../components/Contours";
@@ -18,9 +18,169 @@ const passingCherries = [
   { id: "mid", x: 0.58, size: 32, spin: 8, restX: 0.9, restY: 0.48 },
   { id: "right", x: 0.74, size: 26, spin: 4, restX: 0.7, restY: 0.78 },
 ];
+const ringLength = 2 * Math.PI * 15;
+
+function HeroFilm({ heroRef }: { heroRef: RefObject<HTMLElement | null> }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const holdRef = useRef(false);
+  const endedRef = useRef(false);
+  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [playback, setPlayback] = useState<"playing" | "paused" | "ended">("paused");
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const hero = heroRef.current;
+    if (!video || !hero) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      setStill(true);
+      return;
+    }
+
+    const onTime = () => {
+      if (!video.duration) return;
+      setProgress(video.currentTime / video.duration);
+    };
+    const onEnded = () => {
+      endedRef.current = true;
+      setPlayback("ended");
+      setProgress(1);
+    };
+    const onPlay = () => {
+      if (!endedRef.current) setPlayback("playing");
+    };
+    const onPause = () => {
+      if (!endedRef.current) setPlayback("paused");
+    };
+    video.addEventListener("timeupdate", onTime);
+    video.addEventListener("ended", onEnded);
+    video.addEventListener("play", onPlay);
+    video.addEventListener("pause", onPause);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) {
+          video.pause();
+          return;
+        }
+        if (!holdRef.current && !endedRef.current) {
+          video.play().catch(() => setStill(true));
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(hero);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("timeupdate", onTime);
+      video.removeEventListener("ended", onEnded);
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("pause", onPause);
+    };
+  }, [heroRef]);
+
+  function onPlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (endedRef.current || video.ended) {
+      endedRef.current = false;
+      holdRef.current = false;
+      video.currentTime = 0;
+      setProgress(0);
+      video.play().catch(() => setStill(true));
+      return;
+    }
+    if (video.paused) {
+      holdRef.current = false;
+      video.play().catch(() => setStill(true));
+      return;
+    }
+    holdRef.current = true;
+    video.pause();
+  }
+
+  const label = playback === "ended" ? "Replay the film" : playback === "playing" ? "Pause the film" : "Play the film";
+
+  return (
+    <section ref={heroRef} className="hero-film" data-motion="still">
+      {still ? (
+        <img
+          className="hero-video"
+          src="/images/hero-poster.jpg"
+          alt="A ripe red coffee cherry on the branch, with the left of the frame left dark."
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          className="hero-video"
+          poster="/images/hero-poster.jpg"
+          muted
+          playsInline
+          preload="metadata"
+          aria-label="A ripe coffee cherry is picked by hand, then the picture cuts to green coffee settling in a jute sack."
+        >
+          <source media="(max-width: 699px)" src="/video/origin-portrait.webm" type="video/webm" />
+          <source media="(max-width: 699px)" src="/video/origin-portrait.mp4" type="video/mp4" />
+          <source src="/video/origin.webm" type="video/webm" />
+          <source src="/video/origin-web.mp4" type="video/mp4" />
+        </video>
+      )}
+      <div className="hero-shade" />
+      <div className="hero-copy">
+        <p className="origin-mark">
+          <span lang="am">ኢትዮጵያ</span>
+          <i aria-hidden="true" />
+          <span lang="en">Ethiopia</span>
+        </p>
+        <h1>Teke Coffee</h1>
+        <p className="hero-line">
+          <span>Rooted in Ethiopia.</span>
+          <span>Defined by origin.</span>
+        </p>
+        <p className="deck">Ethiopian specialty green coffee for roasters and importers worldwide.</p>
+        <div className="hero-actions">
+          <Link className="btn" to="/lots">
+            Open the offer sheet
+          </Link>
+          <Link className="btn btn-fill" to="/samples">
+            Request a sample
+          </Link>
+        </div>
+      </div>
+      {still ? null : (
+        <button className="hero-play" type="button" onClick={onPlayback} aria-label={label}>
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle className="hero-play-track" cx="22" cy="22" r="15" />
+            <circle
+              className="hero-play-ring"
+              cx="22"
+              cy="22"
+              r="15"
+              strokeDasharray={ringLength}
+              strokeDashoffset={ringLength * (1 - progress)}
+            />
+            {playback === "ended" ? (
+              <path className="is-replay" d="M17 20.5a6 6 0 1 0 1.6-4.2M16.2 13.8v4.2h4.2" />
+            ) : playback === "playing" ? (
+              <path d="M18 16h2.4v12H18zm5.6 0H26v12h-2.4z" />
+            ) : (
+              <path d="M18 15.5v13l11-6.5z" />
+            )}
+          </svg>
+        </button>
+      )}
+      <a className="hero-scroll" href="#named-cherry">
+        <span>Scroll</span>
+        <span className="hero-scroll-well" aria-hidden="true">
+          <i />
+        </span>
+      </a>
+    </section>
+  );
+}
 
 export default function Home() {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const roastRef = useRef<HTMLDivElement>(null);
   const seamRef = useRef(50);
@@ -29,18 +189,9 @@ export default function Home() {
   const waysRef = useRef<HTMLElement>(null);
   const [quoteIn, setQuoteIn] = useState(false);
   const [way, setWay] = useState(0);
-  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     document.title = "Teke Coffee — Green from the garden";
-    const video = videoRef.current;
-    if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
-      setStill(true);
-      return;
-    }
-    video.play().catch(() => setStill(true));
   }, []);
 
   useEffect(() => {
@@ -217,53 +368,7 @@ export default function Home() {
 
   return (
     <div className="page">
-      <section ref={heroRef} className="hero-film" data-motion="still">
-        {still ? (
-          <img
-            className="hero-video"
-            src="/images/hero-origin.jpg"
-            alt="A ripe red coffee cherry on the branch, with the left of the frame left dark."
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            className="hero-video"
-            src="/video/origin.mp4?v=origin1"
-            poster="/images/hero-origin.jpg"
-            muted
-            playsInline
-            preload="auto"
-            aria-label="A ripe coffee cherry is picked by hand, then the picture cuts to green coffee settling in a jute sack."
-          />
-        )}
-        <div className="hero-sun" aria-hidden="true" />
-        <div className="hero-mist" aria-hidden="true" />
-        <div className="hero-shade" />
-        <div className="hero-copy is-done">
-          <p className="origin-mark">
-            <span lang="am">ኢትዮጵያ</span>
-            <i aria-hidden="true" />
-            <span lang="en">Ethiopia</span>
-          </p>
-          <h1>Teke Coffee</h1>
-          <p className="hero-line">Rooted in Ethiopia. Defined by origin.</p>
-          <p className="deck">Ethiopian specialty green coffee for roasters and importers worldwide.</p>
-          <div className="hero-actions">
-            <Link className="btn" to="/lots">
-              Open the offer sheet
-            </Link>
-            <Link className="btn btn-fill" to="/samples">
-              Request a sample
-            </Link>
-          </div>
-        </div>
-        <a className="hero-scroll" href="#named-cherry">
-          <span>Scroll</span>
-          <span className="hero-scroll-well" aria-hidden="true">
-            <i />
-          </span>
-        </a>
-      </section>
+      <HeroFilm heroRef={heroRef} />
 
       <div ref={dropRef} className="hero-drop" aria-hidden="true">
         <img className="is-keeper" src="/motion/cherry-mark.png" alt="" />
